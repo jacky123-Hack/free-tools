@@ -3,6 +3,23 @@
 <style>body{margin:0;font-family:system-ui;background:#0b0f19;color:#fff}main{max-width:900px;margin:auto;padding:32px 18px}h1{font-size:44px}.card{background:#151c2e;border:1px solid #26324f;border-radius:18px;padding:22px;margin:18px 0}input,textarea{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #334;background:#0d1322;color:#fff}button{background:#6d5cff;color:#fff;border:0;padding:12px 18px;border-radius:10px;margin:10px 6px 0 0;font-weight:700}.muted{color:#aab}</style>
 <main><h1>⚡ Free Tools</h1><p class=muted>Free email verifier, document converter and media downloader helper. No sign-up.</p>
 <section class=card><h2>📧 Email Verifier</h2><input id=e placeholder="name@example.com"><button onclick=v()>Verify</button><p id=r></p></section>
-<section class=card><h2>📄 Document Converter</h2><textarea id=t rows=7 placeholder="Paste text..."></textarea><button onclick=d('txt')>TXT</button><button onclick=d('md')>Markdown</button><button onclick=d('html')>HTML</button></section>
+<section class=card><h2>📄 Document Converter</h2>
+<p class=muted>PDF, DOCX, TXT, MD, HTML, CSV, JSON, images — convert in your browser. PDF/DOCX text extraction included.</p>
+<input type=file id=f accept=".pdf,.docx,.txt,.md,.html,.csv,.json,image/*">
+<textarea id=t rows=7 placeholder="Or paste text..."></textarea>
+<button onclick=loadFile()>Load file</button>
+<button onclick=d('txt')>TXT</button><button onclick=d('md')>Markdown</button><button onclick=d('html')>HTML</button><button onclick=d('csv')>CSV</button><button onclick=d('json')>JSON</button><button onclick=pdf()>PDF</button><button onclick=img()>Image PNG</button>
+<p id=cr></p></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+async function loadFile(){let file=f.files[0];if(!file)return;cr.textContent='Loading '+file.name;
+if(file.name.endsWith('.pdf')){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let out='';for(let i=1;i<=pdf.numPages;i++){let pg=await pdf.getPage(i);let tc=await pg.getTextContent();out+=tc.items.map(x=>x.str).join(' ')+'\n\n'}t.value=out}
+else if(file.name.endsWith('.docx')){let r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});t.value=r.value}
+else if(file.type.startsWith('image/')){t.value='[Image loaded: '+file.name+'] Use Image PNG to re-export.';window._img=file}
+else t.value=await file.text();cr.textContent='Loaded ✅'}
+function pdf(){let w=window.open('');w.document.write('<pre>'+t.value.replace(/</g,'&lt;')+'</pre>');w.print()}
+async function img(){if(!window._img){cr.textContent='Load an image first';return}let a=document.createElement('a');a.href=URL.createObjectURL(window._img);a.download='image.png';a.click()}
+</script>
 <section class=card><h2>⬇️ Media Downloader</h2><p class=muted>Only download content you own or have permission for. Paste a direct media link:</p><input id=u placeholder="https://.../file.mp4"><button onclick="window.open(u.value)">Open / Download</button><p class=muted>YouTube / Instagram / Telegram: use each platform's own save/download for your own content.</p></section>
 </main><script>async function v(){let x=e.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)){r.textContent='❌ Invalid email';return}let d=x.split('@')[1];r.textContent='Checking MX...';try{let j=await(await fetch('https://dns.google/resolve?name='+d+'&type=MX')).json();let a=j.Answer||[];r.textContent=a.length?'✅ Format + MX OK — '+a.map(z=>z.data).join(', '):'⚠️ Format OK, no MX records for '+d}catch(err){r.textContent='⚠️ Format OK, MX check failed'}}function d(x){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.value]));a.download='document.'+x;a.click()}</script></html>
