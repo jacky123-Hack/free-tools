@@ -1,10 +1,8 @@
-<!doctype html><meta charset=utf-8><title>Free Tools</title>
-<h1>Free Tools</h1>
-<h2>Email verifier</h2><input id=e placeholder="name@example.com"><button onclick="v()">Check</button><p id=r></p>
-<script>function v(){let x=e.value.trim();r.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)?'Format OK. Domain: '+x.split('@')[1]:'Invalid format'}</script>
-<h2>Document converter</h2><textarea id=t rows=6 cols=60 placeholder="Paste text"></textarea><br>
-<button onclick="d('txt')">Download TXT</button><button onclick="d('md')">Download MD</button><button onclick="d('html')">Download HTML</button>
-<script>function d(ext){let b=new Blob([t.value],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='document.'+ext;a.click()}</script>
-<h2>Media downloader</h2><p>Only download videos/audio you own or have permission for. Paste a direct media link:</p>
-<input id=u size=60 placeholder="https://.../file.mp4"><button onclick="window.open(u.value)">Open / Download</button>
-<p>For YouTube/Instagram/Telegram, use the platform's own download/save options for your own content.</p>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Free Tools — Email Verifier, Converter, Downloader</title>
+<style>body{margin:0;font-family:system-ui;background:#0b0f19;color:#fff}main{max-width:900px;margin:auto;padding:32px 18px}h1{font-size:44px}.card{background:#151c2e;border:1px solid #26324f;border-radius:18px;padding:22px;margin:18px 0}input,textarea{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #334;background:#0d1322;color:#fff}button{background:#6d5cff;color:#fff;border:0;padding:12px 18px;border-radius:10px;margin:10px 6px 0 0;font-weight:700}.muted{color:#aab}</style>
+<main><h1>⚡ Free Tools</h1><p class=muted>Free email verifier, document converter and media downloader helper. No sign-up.</p>
+<section class=card><h2>📧 Email Verifier</h2><input id=e placeholder="name@example.com"><button onclick=v()>Verify</button><p id=r></p></section>
+<section class=card><h2>📄 Document Converter</h2><textarea id=t rows=7 placeholder="Paste text..."></textarea><button onclick=d('txt')>TXT</button><button onclick=d('md')>Markdown</button><button onclick=d('html')>HTML</button></section>
+<section class=card><h2>⬇️ Media Downloader</h2><p class=muted>Only download content you own or have permission for. Paste a direct media link:</p><input id=u placeholder="https://.../file.mp4"><button onclick="window.open(u.value)">Open / Download</button><p class=muted>YouTube / Instagram / Telegram: use each platform's own save/download for your own content.</p></section>
+</main><script>function v(){let x=e.value.trim();r.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)?'✅ Format OK — '+x.split('@')[1]:'❌ Invalid email'}function d(x){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.value]));a.download='document.'+x;a.click()}</script></html>
